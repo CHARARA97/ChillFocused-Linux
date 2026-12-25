@@ -136,7 +136,8 @@ namespace ChillFocused
             }
 
             _bridge = new ConfigBridge(
-                _options.HudMode, _options.ProcessNames, _options.CmdlineSubstrings,
+                _options.Enabled, _options.AlwaysOn, _options.HudMode,
+                _options.ProcessNames, _options.CmdlineSubstrings,
                 _options.ProtectedNames, _options.MirrorExternalSession,
                 _options.MirrorTimeSyncSeconds, _options.LockTimerControls);
 

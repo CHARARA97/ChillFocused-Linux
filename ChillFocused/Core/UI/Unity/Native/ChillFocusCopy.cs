@@ -8,10 +8,14 @@ namespace ChillFocused.Core
         internal const string Version = "插件版本";
         internal const string PausedCount = "已暂停应用";
         internal const string Settings = "专注设置";
-        internal const string Mirror = "由 Focused 控制游戏计时";
-        internal const string FollowGameTimer = "由游戏计时器控制专注";
+        internal const string Enabled = "启用 ChillFocus";
+        internal const string TriggerMode = "当前触发方式";
+        internal const string FollowMode = "跟随游戏计时器";
+        internal const string AlwaysMode = "始终启用";
+        internal const string Mirror = "同步 Focused 会话到游戏计时";
+        internal const string FollowGameTimer = "跟随游戏计时器";
         internal const string LockTimerControls = "专注中隐藏计时按钮";
-        internal const string Sync = "自动校准游戏计时";
+        internal const string Sync = "计时校准频率";
         internal const string ManageApps = "选择要暂停的应用";
         internal const string PausedApps = "已暂停的应用";
         internal const string NoApps = "暂停名单为空";

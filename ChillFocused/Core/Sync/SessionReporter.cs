@@ -14,15 +14,16 @@ namespace ChillFocused.Core
 
         /// <summary>Send the decision and return it, so the caller can log transitions.</summary>
         public bool Report(FocusSettings settings, TimerState timer, float now,
-                           bool? activeOverride = null)
+                           bool? activeOverride = null, int? ttlSeconds = null)
         {
             settings = settings ?? new FocusSettings();
             var active = activeOverride ?? settings.SessionActive(timer, now);
+            var ttl = ttlSeconds ?? settings.SessionLeaseSeconds;
             var body =
                 "{\"active\":" + (active ? "true" : "false") +
                 ",\"dry_run\":" + (settings.DryRun ? "true" : "false") +
                 ",\"source\":\"game-timer\"" +
-                ",\"ttl_seconds\":" + settings.SessionLeaseSeconds + "}";
+                ",\"ttl_seconds\":" + ttl + "}";
             _send(body);
             return active;
         }

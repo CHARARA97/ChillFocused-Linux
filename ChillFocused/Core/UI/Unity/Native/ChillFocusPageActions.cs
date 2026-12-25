@@ -20,6 +20,18 @@ namespace ChillFocused.Core
             _processes = new ProcessListModel(actions, toast);
         }
 
+        internal bool Enabled
+        {
+            get { return _config.Enabled; }
+            set { _config.Enabled = value; }
+        }
+
+        internal bool AlwaysOn
+        {
+            get { return _config.AlwaysOn; }
+            set { _config.AlwaysOn = value; }
+        }
+
         internal BlockedAppsModel Blocked { get { return _blocked; } }
         internal ProcessListModel Processes { get { return _processes; } }
 

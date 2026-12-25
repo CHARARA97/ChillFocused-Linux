@@ -16,10 +16,14 @@ namespace ChillFocused.Core
 
             rows.Add(rows.Section(ChillFocusCopy.Settings));
             var toggles = new NativeToggleRow(rows);
+            rows.Add(toggles.Build(ChillFocusCopy.Enabled, actions.Enabled,
+                                   value => actions.Enabled = value));
             rows.Add(toggles.Build(ChillFocusCopy.Mirror, actions.Mirror,
                                    value => actions.Mirror = value));
             rows.Add(toggles.Build(ChillFocusCopy.FollowGameTimer, status.GateEnabled,
                                    value => actions.SetFollowTimer(value)));
+            rows.Add(rows.Status(ChillFocusCopy.TriggerMode,
+                status.GateEnabled ? ChillFocusCopy.FollowMode : ChillFocusCopy.AlwaysMode));
             rows.Add(toggles.Build(ChillFocusCopy.LockTimerControls, actions.LockTimerControls,
                                    value => actions.LockTimerControls = value));
             rows.Add(rows.Status(ChillFocusCopy.Sync, actions.SyncText));

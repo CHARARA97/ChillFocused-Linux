@@ -30,12 +30,9 @@ namespace ChillFocused.Core
 
         internal void SetGameGate(bool followTimer)
         {
+            // This only chooses the activation source. Enabled is the master
+            // switch and must never be changed as a side effect of this toggle.
             _options.AlwaysOn.Value = !followTimer;
-            if (!followTimer)
-            {
-                _options.Enabled.Value = true;
-            }
-
             ApplySettingsNow();
             _logInfo("game gate set to " +
                      (followTimer ? "follow the game timer" : "always on"));

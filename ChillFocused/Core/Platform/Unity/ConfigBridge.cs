@@ -15,6 +15,8 @@ namespace ChillFocused.Core
     /// </remarks>
     internal sealed class ConfigBridge
     {
+        private readonly ConfigEntry<bool> _enabled;
+        private readonly ConfigEntry<bool> _alwaysOn;
         private readonly ConfigEntry<HudMode> _hud;
         private readonly ConfigEntry<string> _processNames;
         private readonly ConfigEntry<string> _cmdlineSubstrings;
@@ -24,6 +26,8 @@ namespace ChillFocused.Core
         private readonly ConfigEntry<bool> _lockTimerControls;
 
         public ConfigBridge(
+            ConfigEntry<bool> enabled,
+            ConfigEntry<bool> alwaysOn,
             ConfigEntry<HudMode> hud,
             ConfigEntry<string> processNames,
             ConfigEntry<string> cmdlineSubstrings, ConfigEntry<string> protectedNames,
@@ -31,6 +35,8 @@ namespace ChillFocused.Core
             ConfigEntry<float> mirrorTimeSyncSeconds,
             ConfigEntry<bool> lockTimerControls)
         {
+            _enabled = enabled;
+            _alwaysOn = alwaysOn;
             _hud = hud;
             _processNames = processNames;
             _cmdlineSubstrings = cmdlineSubstrings;
@@ -38,6 +44,18 @@ namespace ChillFocused.Core
             _mirrorExternalSession = mirrorExternalSession;
             _mirrorTimeSyncSeconds = mirrorTimeSyncSeconds;
             _lockTimerControls = lockTimerControls;
+        }
+
+        internal bool Enabled
+        {
+            get { return _enabled == null || _enabled.Value; }
+            set { if (_enabled != null) _enabled.Value = value; }
+        }
+
+        internal bool AlwaysOn
+        {
+            get { return _alwaysOn != null && _alwaysOn.Value; }
+            set { if (_alwaysOn != null) _alwaysOn.Value = value; }
         }
 
         internal bool MirrorExternalSession

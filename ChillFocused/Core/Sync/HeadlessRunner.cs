@@ -133,6 +133,7 @@ namespace ChillFocused.Core
 
         /// <summary>Last timer state pushed, so a transition is logged only once.</summary>
         private bool? _lastReportedWorking;
+        private bool _disabledReported;
 
         /// <summary>
         /// Fire a one-shot request from the thread pool.
@@ -292,6 +293,25 @@ namespace ChillFocused.Core
                      "session=" + (status.Active.HasValue ? (status.Active.Value ? "on" : "off") : "unknown")));
             }
 
+            var provider = GameStateProvider;
+            var timer = provider != null ? provider() : default(TimerState);
+
+            // The master switch is a withdrawal, not a lease: tell Focused once
+            // that this frontend is inactive, then stop renewing until re-enabled.
+            if (!settings.Enabled)
+            {
+                if (!_disabledReported)
+                {
+                    _reporter.Report(settings, timer, now, false, 0);
+                    _disabledReported = true;
+                    _lastHeartbeatAt = now;
+                    _log(LogEvent.Line("session.change", "session=off", "reason=disabled"));
+                }
+                return;
+            }
+
+            _disabledReported = false;
+
             // Rules and heartbeat are independent channels. A rejected rule set
             // must never prevent the lease from being renewed (PLG-02).
             _rules.Publish(settings, now, status.Pid);
@@ -299,8 +319,6 @@ namespace ChillFocused.Core
             // This thread is the reliable reporter: it keeps running even if the
             // overlay object is destroyed, and it renews the lease that keeps
             // Focused from resuming everything when the plugin stops existing.
-            var provider = GameStateProvider;
-            var timer = provider != null ? provider() : default(TimerState);
             var canReport = _reportGate == null || _reportGate.CanReport;
             if (canReport)
             {
